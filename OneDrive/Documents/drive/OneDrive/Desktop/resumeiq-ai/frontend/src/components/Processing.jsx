@@ -1,0 +1,9 @@
+import { BrainCircuit, Check, FileText, ScanSearch, Sparkles } from 'lucide-react'
+import { useEffect, useState } from 'react'
+
+const steps = [['Reading your resume', FileText], ['Checking ATS compatibility', ScanSearch], ['Building your career insights', BrainCircuit]]
+export default function Processing() {
+  const [current, setCurrent] = useState(0)
+  useEffect(() => { const id = setInterval(() => setCurrent(value => Math.min(value + 1, 2)), 1300); return () => clearInterval(id) }, [])
+  return <main className="grid min-h-screen place-items-center bg-[radial-gradient(circle_at_center,#e0edff,transparent_45%),#f8fbff] p-6"><section className="w-full max-w-md text-center"><div className="relative mx-auto grid size-20 place-items-center rounded-3xl bg-ocean text-white shadow-xl shadow-blue-200"><Sparkles size={32} className="animate-pulse" /><span className="absolute -inset-3 -z-10 animate-ping rounded-[2rem] border border-blue-300 opacity-40" /></div><h1 className="mt-8 font-display text-4xl">Your insights are taking shape.</h1><p className="mt-3 text-slate-600">Our AI is examining every detail with a recruiter’s eye.</p><div className="mt-10 space-y-3 text-left">{steps.map(([label, Icon], index) => <div key={label} className={`flex items-center gap-4 rounded-2xl border p-4 transition ${index <= current ? 'border-blue-100 bg-white shadow-sm' : 'border-transparent bg-white/40 text-slate-400'}`}><span className={`grid size-10 place-items-center rounded-xl ${index < current ? 'bg-emerald-100 text-emerald-600' : index === current ? 'bg-blue-100 text-ocean' : 'bg-slate-100'}`}>{index < current ? <Check size={19} /> : <Icon size={19} className={index === current ? 'animate-pulse' : ''} />}</span><span className="font-semibold">{label}</span>{index === current && <span className="ml-auto size-2 animate-pulse rounded-full bg-ocean" />}</div>)}</div></section></main>
+}
